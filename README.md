@@ -37,7 +37,14 @@ SimplexSwarm addresses this problem by treating task-loss weight selection as a 
 The proposed method searches over the probability simplex:
 
 $$
-\mathcal{S}^{K-1} = \left\{ \mathbf{w}\in\mathbb{R}^{K} : w_i\geq 0,\; \sum_{i=1}^{K}w_i=1 \right\}
+\mathcal{S}^{K-1}
+=
+\left\{
+\mathbf{w}\in\mathbb{R}^{K}
+\;\middle|\;
+w_i \geq 0,\quad
+\sum_{i=1}^{K} w_i = 1
+\right\}
 $$
 
 where $K$ represents the number of tasks and $\mathbf{w}$ represents their corresponding loss weights.
@@ -57,8 +64,8 @@ The repository provides:
 The following commands create an isolated Python environment, install the required dependencies, execute the test suite, and generate figures from the stored experimental results.
 
 ```bash
-# 1. Clone or extract the repository
-cd submission_clean
+# 1. Clone the repository
+git clone https://github.com/kalkidanzabreham/ST_Group_6_SimplexSwarm-MTL.git
 
 # 2. Create and activate a virtual environment
 python3 -m venv venv
@@ -176,8 +183,6 @@ submission_clean/
 │
 ├── paper_inputs/
 │   └── figs/                 # Publication-ready figures
-│
-├── sn-article.tex            # Research paper manuscript
 ├── requirements.txt
 └── README.md
 ```

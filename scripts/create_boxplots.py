@@ -35,8 +35,11 @@ def main():
     print(f"Unique methods: {sorted(df['method'].unique())}")
     print(f"Unique seeds: {sorted(df['seed'].unique())}")
     
-    # Create figure with 4 subplots (one per benchmark)
-    fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+    # Create figure with 2x2 subplots (one per benchmark)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    
+    # Flatten axes for easier iteration
+    axes = axes.flatten()
     
     for idx, (benchmark, label) in enumerate(zip(BENCHMARKS, BENCHMARK_LABELS)):
         ax = axes[idx]
@@ -81,7 +84,7 @@ def main():
             median.set(color='red', linewidth=1.5)
         
         # Styling
-        ax.set_ylabel('Δm (%)' if idx == 0 else '', fontsize=11)
+        ax.set_ylabel('Δm (%)' if idx in [0, 2] else '', fontsize=11)  # Only left column
         ax.set_title(label, fontsize=12, fontweight='bold')
         ax.tick_params(axis='x', rotation=45, labelsize=9)
         ax.tick_params(axis='y', labelsize=9)

@@ -19,9 +19,14 @@ def plot_benchmark_comparison(
     
     benchmarks = sorted(results_df['benchmark'].unique())
     
-    fig, axes = plt.subplots(1, len(benchmarks), figsize=(5*len(benchmarks), 5))
-    if len(benchmarks) == 1:
-        axes = [axes]
+    # Use 2x2 layout for 4 benchmarks, otherwise dynamic
+    if len(benchmarks) == 4:
+        fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+        axes = axes.flatten()
+    else:
+        fig, axes = plt.subplots(1, len(benchmarks), figsize=(5*len(benchmarks), 5))
+        if len(benchmarks) == 1:
+            axes = [axes]
     
     for idx, benchmark in enumerate(benchmarks):
         ax = axes[idx]
@@ -47,10 +52,10 @@ def plot_benchmark_comparison(
                 else:
                     bp['boxes'][i].set_facecolor('lightblue')
             
-            ax.set_ylabel('Multi-task Gain Δ_m (%)', fontsize=12)
+            ax.set_ylabel('Multi-task Gain Δ_m (%)', fontsize=12) if idx in [0, 2] else ax.set_ylabel('')
             ax.set_title(benchmark.upper(), fontsize=14, fontweight='bold')
             ax.grid(axis='y', alpha=0.3)
-            ax.tick_params(axis='x', rotation=45)
+            ax.tick_params(axis='x', rotation=45, labelsize=10)
             ax.axhline(0, color='black', linestyle='--', linewidth=0.5, alpha=0.5)
     
     plt.tight_layout()

@@ -1,0 +1,7 @@
+,violation,violation,violation,violation_pct,violation_pct,violation_pct
+,mean,std,max,mean,std,max
+benchmark,,,,,,
+digits6,0.0,0.0,0,0.0,0.0,0.0
+synth10,0.0,0.0,0,0.0,0.0,0.0
+synth20,0.0,0.0,0,0.0,0.0,0.0
+synth5,0.0,0.0,0,0.0,0.0,0.0

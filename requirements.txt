@@ -1,0 +1,14 @@
+# SimplexSwarm Multi-Task Learning - Exact Dependencies
+# These versions were used in the paper experiments and must be matched exactly
+# for numerical reproducibility. Numpy 2.x has different RNG behavior than 1.x.
+
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.1.post1
+matplotlib==3.8.2
+pandas==2.2.3
+
+# Testing dependencies
+pytest==7.4.4
+pytest-timeout==2.2.0
+pytest-mock==3.12.0

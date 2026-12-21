@@ -37,14 +37,7 @@ SimplexSwarm addresses this problem by treating task-loss weight selection as a 
 The proposed method searches over the probability simplex:
 
 $$
-\mathcal{S}^{K-1}
-=
-\left\{
-\mathbf{w}\in\mathbb{R}^{K}
-\;\middle|\;
-w_i \geq 0,\quad
-\sum_{i=1}^{K} w_i = 1
-\right\}
+\mathcal{S}^{K-1} = \{ \mathbf{w} \in \mathbb{R}^{K} \mid w_i \geq 0,\ \sum_{i=1}^{K} w_i = 1 \}
 $$
 
 where $K$ represents the number of tasks and $\mathbf{w}$ represents their corresponding loss weights.
@@ -255,7 +248,7 @@ The primary evaluation metric is the multi-task gain, denoted by $\Delta m$.
 It measures the relative performance difference between multi-task and single-task models:
 
 $$
-\Delta m = 100 \times \operatorname{mean} \left( \frac{y_{\text{multi}}-y_{\text{single}}}{y_{\text{single}}} \right)
+\Delta m = 100 \times \mathrm{mean}\left(\frac{y_{\mathrm{multi}}-y_{\mathrm{single}}}{y_{\mathrm{single}}}\right)
 $$
 
 where:
